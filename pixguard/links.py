@@ -22,6 +22,7 @@ def normalise(text: str) -> str:
 
 
 def defang(host: str, path: str = "") -> str:
+    host = re.sub(r"[^\w.\-]", "", host)
     path = re.sub(r"[`\s]", "", path)
     return f"hxxps://{host.replace('.', '[.]')}{path[:40]}{'…' if len(path) > 40 else ''}"
 

@@ -58,6 +58,12 @@ class Links(unittest.TestCase):
         finding = Scanner().scan_text("https://grabify.link/ABC`123").findings[0]
         self.assertEqual(finding.target, "hxxps://grabify[.]link/ABC")
 
+    def test_target_has_no_markup(self):
+        text = "https://%60%20%5Bclick%5D%28https%3Aevil%29%0A%60.grabify.link/x"
+        finding = Scanner().scan_text(text).findings[0]
+        self.assertRegex(finding.target, r"^hxxps://[\w.\-\[\]]+/x$")
+        self.assertNotIn("(", finding.target)
+
     def test_long_text_is_fast(self):
         import time
         start = time.perf_counter()
