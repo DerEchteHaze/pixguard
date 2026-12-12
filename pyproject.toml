@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixguard"
+version = "0.1.0"
+description = "Finds IP-logger links, malicious QR codes and programs disguised as pictures"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+keywords = ["discord", "moderation", "ip-logger", "grabify", "qr-code", "security"]
+dependencies = ["Pillow>=10.0", "numpy", "opencv-python-headless>=4.8"]
+
+[tool.setuptools]
+packages = ["pixguard"]
+
+[tool.setuptools.package-data]
+pixguard = ["data/*.txt"]
