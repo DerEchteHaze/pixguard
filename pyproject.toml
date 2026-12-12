@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pixguard"
-version = "0.1.0"
+version = "0.1.1"
 description = "Finds IP-logger links, malicious QR codes and programs disguised as pictures"
 readme = "README.md"
 requires-python = ">=3.10"
